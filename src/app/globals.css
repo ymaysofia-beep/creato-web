@@ -1,0 +1,40 @@
+@import "../styles/tokens.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--papel);
+  color: var(--tinta);
+  font: 400 var(--t-base) / 1.55 var(--texto);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+ol, ul { padding: 0; list-style: none; }
+h1, h2, h3 {
+  font-family: var(--titulos);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+h1, h2 { text-transform: uppercase; }
+h2 { font-size: var(--t-1); }
+h3 { font-size: var(--t-2); line-height: 1.05; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--naranja); outline-offset: 4px; }
+
+.saltar { position: absolute; left: -999px; }
+.saltar:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--lima); padding: 0.75rem 1rem; }
+
+/* Enlace principal: subrayado grueso, sin píldoras ni sombras */
+.enlace {
+  display: inline-block;
+  font: 700 var(--t-guia) / 1.2 var(--titulos);
+  text-decoration: none;
+  padding: 0.45rem 0;
+  border-bottom: 4px solid var(--naranja);
+  transition: border-color 0.15s;
+}
+.enlace:hover { border-color: currentColor; }

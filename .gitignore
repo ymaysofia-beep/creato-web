@@ -1,0 +1,28 @@
+# dependencias y compilación
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# secretos: nunca se suben (solo .env.example, sin valores)
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+.vercel/
+supabase/.temp/
+supabase/.branches/
+
+# datos del negocio: clientes, proveedores, respaldos
+/privado/
+*.dump
+*.bak
+*.csv
+*.xlsx
+*.xls
+
+.DS_Store
+npm-debug.log*

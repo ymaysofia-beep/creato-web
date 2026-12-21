@@ -1,0 +1,8 @@
+.pie { background: var(--naranja); color: var(--papel); padding: var(--margen); }
+.fila { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 3rem; margin-bottom: clamp(2.5rem, 7vw, 6rem); }
+.lema, .enlaces { font: 700 var(--t-2) / 1.2 var(--titulos); }
+.enlaces { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
+.enlaces a { text-decoration: none; }
+.enlaces a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.pie :focus-visible { outline-color: var(--papel); }
+.logo { width: 100%; }

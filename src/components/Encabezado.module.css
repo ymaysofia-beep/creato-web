@@ -1,0 +1,6 @@
+.encabezado { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem var(--margen); }
+.logo { width: clamp(118px, 13vw, 190px); }
+.nav { display: flex; gap: clamp(1rem, 3vw, 2.5rem); font-weight: 700; }
+.nav a { text-decoration: none; padding: 0.6rem 0; }
+.nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+@media (max-width: 480px) { .nav { font-size: var(--t-nota); } }

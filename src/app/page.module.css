@@ -1,0 +1,30 @@
+.portada { position: relative; display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: 1fr auto; }
+.portada h1 {
+  grid-area: 1 / 1 / 2 / 3;
+  z-index: 1;
+  font-size: var(--t-portada);
+  color: var(--naranja);
+  padding: clamp(1rem, 3vw, 3rem) var(--margen) 2rem;
+  max-width: 7.2em;
+  hyphens: manual;
+}
+.foto { grid-area: 1 / 2 / 3 / 3; background: var(--rosa); display: flex; justify-content: center; align-items: flex-end; }
+.foto img { width: auto; height: min(82vh, 860px); object-fit: contain; object-position: bottom; }
+.entrada { grid-area: 2 / 1; padding: 0 var(--margen) clamp(1rem, 3vw, 3rem); }
+.entrada p { font-size: var(--t-guia); max-width: 27em; margin-bottom: 1rem; }
+
+.piezas { padding-top: var(--aire); }
+.piezas h2 { padding: 0 var(--margen); margin-bottom: clamp(2rem, 5vw, 4rem); }
+
+.empresas { background: var(--verde); color: var(--papel); margin-top: var(--aire); padding: var(--aire) var(--margen); display: grid; grid-template-columns: 1.6fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: end; }
+.empresas h2 { color: var(--lima); }
+.empresas p { font-size: var(--t-guia); margin-bottom: 1.25rem; max-width: 30em; }
+
+@media (max-width: 760px) {
+  .portada { display: block; }
+  .portada h1 { padding-bottom: 1.25rem; }
+  .entrada { padding-top: 1.5rem; }
+
+  .foto img { height: 62vh; }
+  .empresas { grid-template-columns: 1fr; }
+}

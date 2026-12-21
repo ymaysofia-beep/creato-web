@@ -1,0 +1,31 @@
+/* Sistema de diseño CREATO. Fuente: "CREATO - Brand Book.pdf".
+   Los componentes usan estas variables; no se escriben colores sueltos. */
+:root {
+  /* Paleta oficial */
+  --lima: #d1dc4a;
+  --verde: #0d5b4b;
+  --rosa: #ffbcdb;
+  --naranja: #f84601;
+  --azul: #b0d7fe;
+
+  /* Fondo de las páginas del Brand Book; no figura en la paleta, por confirmar */
+  --papel: #fffcf7;
+
+  /* Texto. Naranja solo en tamaños grandes: 3.6:1 sobre blanco */
+  --tinta: var(--verde);
+
+  /* Tipografía. Cocomat Pro es de licencia comercial: al comprar la licencia
+     web se cambia el archivo en src/app/layout.tsx y nada más. */
+  --titulos: var(--fuente-titulos), sans-serif;
+  --texto: var(--fuente-texto), sans-serif;
+
+  --t-portada: clamp(3.4rem, 10.6vw, 10.5rem);
+  --t-1: clamp(2.6rem, 6.4vw, 6rem);
+  --t-2: clamp(1.5rem, 2.6vw, 2.3rem);
+  --t-guia: clamp(1.15rem, 1.5vw, 1.4rem);
+  --t-base: 1.0625rem;
+  --t-nota: 0.9375rem;
+
+  --margen: clamp(1.25rem, 4vw, 4rem);
+  --aire: clamp(4.5rem, 10vw, 9.5rem);
+}
