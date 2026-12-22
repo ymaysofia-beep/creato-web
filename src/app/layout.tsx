@@ -5,6 +5,7 @@ import { Encabezado } from "@/components/Encabezado";
 import { Movimiento } from "@/components/Movimiento";
 import { Pie } from "@/components/Pie";
 import { CATALOGO } from "@/data/catalogo";
+import { urlSitio } from "@/server/env";
 import "./globals.css";
 
 // Sustituta con licencia abierta mientras se compra la licencia web de Cocomat Pro.
@@ -24,10 +25,16 @@ const texto = localFont({
   display: "swap",
 });
 
+/* Cada página hereda esto y solo escribe su título y descripción. "./" es la ruta de la
+   página sin filtros, así /tienda?pieza=taza apunta a /tienda. Si una página define
+   openGraph, reemplaza todo este bloque. Los iconos y la imagen para compartir son los
+   archivos icon, apple-icon, favicon y opengraph-image de esta carpeta. */
 export const metadata: Metadata = {
+  metadataBase: urlSitio(),
   title: { default: "CREATO Laboratorio de Ideas", template: "%s | CREATO" },
   description: "Ropa, bolsas, tazas y stickers con diseños de CREATO, y pedidos especiales para eventos y clientes.",
-  icons: { icon: "/brand/sello-naranja.png" },
+  alternates: { canonical: "./" },
+  openGraph: { type: "website", locale: "es_MX", siteName: "CREATO", url: "./" },
 };
 
 export const viewport: Viewport = { themeColor: "#fffcf7" };
