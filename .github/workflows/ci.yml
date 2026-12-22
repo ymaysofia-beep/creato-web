@@ -24,6 +24,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - run: npm run test:navegador
       - name: Compilar como el día del lanzamiento
         run: npm run build
         env: { SITE_INDEXABLE: "true", SITE_URL: "https://creato.example" }

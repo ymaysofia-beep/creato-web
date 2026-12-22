@@ -18,7 +18,8 @@ npm run dev                  # http://localhost:3000
 | --- | --- |
 | `npm run dev` | Sitio local que se actualiza al guardar |
 | `npm run check` | Lint, tipos, pruebas y compilación. Córrelo antes de subir un cambio |
-| `npm test` | Solo las pruebas |
+| `npm test` | Solo las pruebas de lógica |
+| `npm run test:navegador` | Recorre en Chrome el sitio ya compilado y falla si alguna página da error. Necesita Chrome instalado |
 | `npm run build` y `npm start` | Versión de producción en tu computadora |
 
 Las políticas de la base de datos se prueban en un Postgres vacío. GitHub lo hace en cada cambio; para correrlas en local:
@@ -53,7 +54,7 @@ src/server      variables de entorno, sesión, permisos y Supabase (solo servido
 src/assets      logos, prendas y fotos del portafolio
 src/styles      tokens.css: colores, tipografías, espacios y sombras
 supabase        tablas, políticas por fila y sus pruebas
-tests           pruebas de la lógica y del sitemap
+tests           pruebas de la lógica, del sitemap y, en navegador/, del sitio abierto en Chrome
 ```
 
 ## Cambiar el contenido

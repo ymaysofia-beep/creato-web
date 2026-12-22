@@ -6,7 +6,7 @@ Next.js 16 cambió varias APIs. Antes de escribir código de Next lee la guía d
 
 ## Antes de terminar un cambio
 
-Corre `npm run check` (lint, tipos, pruebas y compilación). Si cambiaste algo de `supabase/`, corre también las pruebas de políticas que explica `README.md`.
+Corre `npm run check` (lint, tipos, pruebas y compilación) y después `npm run test:navegador`, que abre el sitio compilado en Chrome. Si cambiaste algo de `supabase/`, corre también las pruebas de políticas que explica `README.md`.
 
 ## Idioma y estilo
 
@@ -20,7 +20,7 @@ Corre `npm run check` (lint, tipos, pruebas y compilación). Si cambiaste algo d
 - `src/app`: páginas de servidor. Leen datos y los pasan como props. `"use client"` va solo en componentes con estado o eventos.
 - `src/components`: los estilos de cada componente van en su `.module.css`, importado como `s`.
 - `src/data/catalogo.ts` y `src/data/portafolio.ts` son solo de servidor. Los componentes del navegador importan de ahí solo tipos; los nombres y colores que necesitan están en `src/data/nombres.ts`.
-- `src/lib`: lógica sin interfaz, con pruebas en `tests/`.
+- `src/lib`: lógica sin interfaz, con pruebas en `tests/`. Lo que solo falla en el navegador se prueba en `tests/navegador/`.
 - `src/server`: todo lo sensible, con `import "server-only"`.
 
 ## Datos y seguridad

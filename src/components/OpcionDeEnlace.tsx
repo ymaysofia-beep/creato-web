@@ -8,7 +8,8 @@ type Props = { clave: string; alCambiar: (valor: string | null) => void };
 function Lector({ clave, alCambiar }: Props) {
   const valor = useSearchParams().get(clave);
   const avisar = useEffectEvent(alCambiar);
-  useLayoutEffect(() => avisar(valor), [valor]);
+  // Con llaves: si el efecto devolviera la respuesta de alCambiar, React la usaría como limpieza y la página fallaría al salir.
+  useLayoutEffect(() => { avisar(valor); }, [valor]);
   return null;
 }
 
