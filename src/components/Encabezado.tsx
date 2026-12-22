@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import logotipo from "@/assets/marca/wordmark-color.png";
 import type { Producto } from "@/data/catalogo";
 import { lineas, useBolsa } from "@/lib/bolsa";
 import { CAJON, abrirCajon } from "./Cajon";
@@ -20,7 +21,7 @@ export function Encabezado({ catalogo }: { catalogo: readonly Producto[] }) {
       {ruta === "/" && <Cinta />}
       <header className={`${s.barra} ${ruta === "/" ? s.flota : ""}`}>
         <Link href="/" aria-label="CREATO, inicio" className={s.inicio}>
-          <Image src="/brand/wordmark-color.png" alt="" width={1456} height={282} sizes="138px" preload className={s.logo} />
+          <Image src={logotipo} alt="" sizes="138px" preload className={s.logo} />
         </Link>
         <nav aria-label="Principal" className={s.menu}>
           {MENU.map(([texto, href]) => (

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import logotipo from "@/assets/marca/wordmark-claro.png";
 import s from "./Pie.module.css";
 
 export function Pie() {
@@ -19,7 +20,7 @@ export function Pie() {
           <li><a href="https://www.instagram.com/creato.ideas/" rel="noopener">Instagram</a></li>
         </ul>
       </div>
-      <Image data-logo src="/brand/wordmark-claro.png" alt="CREATO" width={835} height={165} sizes="100vw" className={s.logo} />
+      <Image data-logo src={logotipo} alt="CREATO" sizes="100vw" className={s.logo} />
     </footer>
   );
 }

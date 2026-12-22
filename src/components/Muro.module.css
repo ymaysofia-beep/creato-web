@@ -12,6 +12,8 @@
 .lente .otra { opacity: 0; transition: opacity 1s var(--curva); }
 .obra:focus-visible .otra { opacity: 1; }
 @media (hover: hover) { .obra:hover .otra { opacity: 1; } }
+/* En pantallas táctiles no hay cursor que la muestre: así tampoco se descarga */
+@media (hover: none) { .lente .otra { display: none; } }
 .datos { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; padding-top: 12px; }
 .datos h2 { font-size: clamp(1.5rem, 2.3vw, 1.9rem); }
 .datos span { flex-basis: 100%; }

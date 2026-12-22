@@ -8,7 +8,7 @@ import playera from "@/assets/productos/p-sello-crudo.webp";
 import sticker from "@/assets/productos/sticker.webp";
 import taza from "@/assets/productos/taza.webp";
 import tote from "@/assets/productos/tote.webp";
-import { PIEZAS, type Pieza } from "@/data/catalogo";
+import { PIEZAS, type Pieza } from "@/data/nombres";
 import { Icono } from "./Icono";
 import s from "./Explora.module.css";
 

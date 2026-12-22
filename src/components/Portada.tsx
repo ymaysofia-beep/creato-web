@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import selloNaranja from "@/assets/marca/sello-naranja.png";
+import selloVerde from "@/assets/marca/sello-verde.png";
 import sudadera from "@/assets/productos/p-logo-lima.webp";
 import patron from "@/assets/productos/p-patron-verde.webp";
 import sello from "@/assets/productos/p-sello-crudo.webp";
@@ -32,11 +34,12 @@ export function Portada() {
     <section className={s.portada} style={{ background: PIEZAS[pieza]?.fondo }}>
       {PIEZAS.map((p, i) => (
         <div key={p.ver} className={`${s.pieza} ${p.alta ? s.alta : ""}`} data-activa={i === pieza} aria-hidden={i !== pieza}>
-          <Image src={p.imagen} alt={p.alt} sizes="(max-width: 760px) 72vw, 43vw" preload={i === 0} loading={i === 0 ? undefined : "eager"} />
+          {/* Solo la primera pieza es urgente. Las demás se ven después de 7 segundos y no compiten con ella. */}
+          <Image src={p.imagen} alt={p.alt} sizes={p.alta ? "(max-width: 760px) 47vw, 360px" : "(max-width: 760px) 72vw, 43vw"} {...(i === 0 ? { preload: true, fetchPriority: "high" } : { fetchPriority: "low" })} />
         </div>
       ))}
-      <Arrastrable etiqueta="Sello naranja de CREATO" className={s.sello} libre><Image src="/brand/sello-naranja.png" alt="" width={391} height={404} sizes="128px" draggable={false} /></Arrastrable>
-      <Arrastrable etiqueta="Sello verde de CREATO" className={s.sello2} libre><Image src="/brand/sello-verde.png" alt="" width={468} height={485} sizes="96px" draggable={false} /></Arrastrable>
+      <Arrastrable etiqueta="Sello naranja de CREATO" className={s.sello} libre><Image src={selloNaranja} alt="" sizes="128px" draggable={false} /></Arrastrable>
+      <Arrastrable etiqueta="Sello verde de CREATO" className={s.sello2} libre><Image src={selloVerde} alt="" sizes="96px" draggable={false} /></Arrastrable>
       <div className={s.texto}>
         <h1>
           <span data-sube="0">Tu idea, </span>

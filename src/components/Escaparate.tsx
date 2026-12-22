@@ -1,27 +1,26 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import sudadera from "@/assets/productos/p-logo-rosa.webp";
 import patron from "@/assets/productos/p-patron-crudo.webp";
-import { PIEZAS, type Pieza, type Producto } from "@/data/catalogo";
+import type { Producto } from "@/data/catalogo";
+import { PIEZAS, type Pieza } from "@/data/nombres";
+import { OpcionDeEnlace } from "./OpcionDeEnlace";
 import { Rejilla } from "./Rejilla";
 import s from "./Escaparate.module.css";
 
 const FILTROS = Object.keys(PIEZAS) as Pieza[];
 
-/** El filtro vive en la dirección (?pieza=taza), así se puede compartir. */
-export function EscaparateFiltrado({ catalogo }: { catalogo: readonly Producto[] }) {
-  const pedido = useSearchParams().get("pieza");
-  return <Escaparate catalogo={catalogo} filtro={FILTROS.find((f) => f === pedido) ?? null} />;
-}
-
-export function Escaparate({ catalogo, filtro }: { catalogo: readonly Producto[]; filtro: Pieza | null }) {
+export function Escaparate({ catalogo }: { catalogo: readonly Producto[] }) {
   const router = useRouter();
+  const [filtro, filtrar] = useState<Pieza | null>(null);
   const visibles = filtro ? catalogo.filter((p) => p.pieza === filtro) : catalogo;
   const ir = (f: Pieza | null) => router.replace(f ? `/tienda?pieza=${f}` : "/tienda", { scroll: false });
   return (
     <>
+      <OpcionDeEnlace clave="pieza" alCambiar={(v) => filtrar(FILTROS.find((f) => f === v) ?? null)} />
       <div className={s.filtros} role="group" aria-label="Filtrar por pieza">
         <button type="button" className="boton-linea" aria-pressed={!filtro} onClick={() => ir(null)}>Todo</button>
         {FILTROS.map((f) => (
@@ -29,7 +28,7 @@ export function Escaparate({ catalogo, filtro }: { catalogo: readonly Producto[]
         ))}
         <span role="status">{visibles.length} {visibles.length === 1 ? "diseño" : "diseños"}</span>
       </div>
-      <Rejilla productos={filtro ? visibles : visibles.slice(0, 4)} />
+      <Rejilla productos={filtro ? visibles : visibles.slice(0, 4)} alAbrir />
       {!filtro && (
         <>
           <section className={s.franja} aria-label="Destacados">

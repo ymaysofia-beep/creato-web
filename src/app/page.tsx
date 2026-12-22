@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
+import selloRosa from "@/assets/marca/sello-rosa.png";
 import bolsa from "@/assets/productos/bolsa.webp";
 import sudadera from "@/assets/productos/p-chico-rosa.webp";
 import patron from "@/assets/productos/p-patron-verde.webp";
@@ -15,9 +16,9 @@ import { Portada } from "@/components/Portada";
 import { CATALOGO } from "@/data/catalogo";
 import s from "./page.module.css";
 
-const Pegada = ({ imagen, fondo, giro }: { imagen: StaticImageData | string; fondo: string; giro: number }) => (
+const Pegada = ({ imagen, fondo, giro }: { imagen: StaticImageData; fondo: string; giro: number }) => (
   <span className={s.pegada} style={{ background: fondo, rotate: `${giro}deg` }}>
-    <Image src={imagen} alt="" sizes="100px" {...(typeof imagen === "string" ? { width: 468, height: 485 } : {})} />
+    <Image src={imagen} alt="" sizes="(max-width: 760px) 40px, 80px" />
   </span>
 );
 
@@ -36,7 +37,7 @@ export default function Inicio() {
       <section className={s.frase}>
         <p data-sube>
           Cada proyecto es un lienzo <Pegada imagen={playera} fondo="var(--rosa)" giro={-7} /> en blanco donde la creatividad{" "}
-          <Pegada imagen="/brand/sello-rosa.png" fondo="var(--lima)" giro={6} /> y la innovación se combinan <Pegada imagen={taza} fondo="var(--azul)" giro={-5} />
+          <Pegada imagen={selloRosa} fondo="var(--lima)" giro={6} /> y la innovación se combinan <Pegada imagen={taza} fondo="var(--azul)" giro={-5} />
         </p>
       </section>
 
@@ -72,14 +73,14 @@ export default function Inicio() {
               <p>Una pieza o muchas, hechas para ti, tu equipo o tu marca.</p>
               <span>Pedir cotización <Icono nombre="derecha" tamano={18} /></span>
             </div>
-            <Image src={bolsa} alt="" sizes="(max-width: 760px) 100vw, 45vw" />
+            <Image src={bolsa} alt="" sizes="210px" />
           </Link>
         </div>
       </section>
 
       <section className={s.collage}>
         {RECORTES.map(([imagen, etiqueta, clase]) => (
-          <Arrastrable key={etiqueta} etiqueta={etiqueta} className={`${s.recorte} ${clase}`}><Image src={imagen} alt="" sizes="240px" draggable={false} /></Arrastrable>
+          <Arrastrable key={etiqueta} etiqueta={etiqueta} className={`${s.recorte} ${clase}`}><Image src={imagen} alt="" sizes="(max-width: 760px) 100px, 200px" draggable={false} /></Arrastrable>
         ))}
         <div>
           <h2 data-sube>¿Y si tu marca se pudiera usar?</h2>

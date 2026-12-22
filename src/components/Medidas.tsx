@@ -4,7 +4,7 @@ import playera from "@/assets/medidas/playera.svg";
 import sticker from "@/assets/medidas/sticker.svg";
 import sudadera from "@/assets/medidas/sudadera.svg";
 import taza from "@/assets/medidas/taza.svg";
-import { PIEZAS, type Pieza } from "@/data/catalogo";
+import { PIEZAS, type Pieza } from "@/data/nombres";
 
 /** x: de, a, altura de la cota de ancho. y: de, a, posición de la cota de largo. */
 const COTAS: Record<Pieza, { dibujo: StaticImageData; x: [number, number, number]; y: [number, number, number] }> = {

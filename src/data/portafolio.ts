@@ -1,3 +1,4 @@
+import "server-only";
 import type { StaticImageData } from "next/image";
 import detalleSudAzul from "@/assets/portafolio/ejemplo-detalle-sud-azul-montaje.webp";
 import detalleSudLima from "@/assets/portafolio/ejemplo-detalle-sud-lima-montaje.webp";
@@ -18,14 +19,13 @@ import verticalSudRosa from "@/assets/portafolio/ejemplo-vertical-sud-rosa-monta
 import verticalTeeAzul from "@/assets/portafolio/ejemplo-vertical-tee-azul-montaje.webp";
 import verticalTeeRosa from "@/assets/portafolio/ejemplo-vertical-tee-rosa-montaje.webp";
 import verticalTeeVerde from "@/assets/portafolio/ejemplo-vertical-tee-verde-montaje.webp";
+import { sinVistaBorrosa } from "@/lib/imagen";
+import type { Para } from "./nombres";
 
 /* Portafolio: trabajos hechos para otras marcas. El primero es el proyecto estrella.
    Para agregar uno: guardar sus cinco imágenes en src/assets/portafolio, importarlas
    arriba y copiar un bloque sin `ejemplo`. Solo se agregan marcas que dieron permiso.
    Este archivo es público: aquí no van precios ni contactos de clientes. */
-
-export const PARA = { evento: "Eventos", empresa: "Empresas" } as const;
-export type Para = keyof typeof PARA;
 
 export type Foto = { imagen: StaticImageData; alt: string };
 export type Proyecto = {
@@ -64,7 +64,7 @@ const muestra = {
   tecnica: "[estampado o bordado]",
   ejemplo: true,
 } as const;
-const foto = (imagen: StaticImageData, alt: string): Foto => ({ imagen, alt });
+const foto = (imagen: StaticImageData, alt: string): Foto => ({ imagen: sinVistaBorrosa(imagen), alt });
 
 const TEE_VERDE = foto(verticalTeeVerde, "Playera verde de ejemplo");
 const TEE_AZUL = foto(verticalTeeAzul, "Playera azul de ejemplo");

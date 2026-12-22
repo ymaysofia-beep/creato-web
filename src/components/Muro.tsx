@@ -2,24 +2,23 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { PARA, type Para, type Proyecto } from "@/data/portafolio";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { PARA, type Para } from "@/data/nombres";
+import type { Proyecto } from "@/data/portafolio";
+import { OpcionDeEnlace } from "./OpcionDeEnlace";
 import s from "./Muro.module.css";
 
 const FILTROS = Object.keys(PARA) as Para[];
 
-/** El filtro vive en la dirección (?para=evento), así se puede compartir. */
-export function MuroFiltrado({ proyectos }: { proyectos: readonly Proyecto[] }) {
-  const pedido = useSearchParams().get("para");
-  return <Muro proyectos={proyectos} filtro={FILTROS.find((f) => f === pedido) ?? null} />;
-}
-
-export function Muro({ proyectos, filtro }: { proyectos: readonly Proyecto[]; filtro: Para | null }) {
+export function Muro({ proyectos }: { proyectos: readonly Proyecto[] }) {
   const router = useRouter();
+  const [filtro, filtrar] = useState<Para | null>(null);
   const visibles = filtro ? proyectos.filter((p) => p.para === filtro) : proyectos;
   const ir = (f: Para | null) => router.replace(f ? `/portafolio?para=${f}` : "/portafolio", { scroll: false });
   return (
     <>
+      <OpcionDeEnlace clave="para" alCambiar={(v) => filtrar(FILTROS.find((f) => f === v) ?? null)} />
       <div className={s.filtros} role="group" aria-label="Filtrar proyectos">
         <button type="button" className="boton-linea" aria-pressed={!filtro} onClick={() => ir(null)}>Todo</button>
         {FILTROS.map((f) => (
