@@ -3,7 +3,7 @@
   border: 0; padding: 1.5rem 1.75rem; overflow: auto; background: var(--rosa); color: var(--verde);
 }
 .cajon[open] { animation: cajon 0.9s var(--curva); }
-.cajon::backdrop { background: rgb(13 91 75 / 0.35); }
+.cajon::backdrop { background: var(--velo); }
 @keyframes cajon { from { transform: translateX(100%); } }
 .titulo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.1rem; }
 .titulo h2 { font-size: 2.25rem; }
