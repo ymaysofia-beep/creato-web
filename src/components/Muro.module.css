@@ -1,0 +1,21 @@
+.filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 30px var(--margen) 26px; }
+.filtros button { border-radius: 24px; }
+.filtros [role="status"] { margin-left: auto; }
+.muro { display: flex; flex-wrap: wrap; gap: 44px 16px; padding: 0 var(--margen) 96px; }
+.obra { min-width: 0; text-decoration: none; }
+/* 3:2 y 4:5 quedan de la misma altura cuando sus anchos son 1.875 a 1 */
+.ancha { flex: 0 0 calc((100% - 16px) * 0.65217); --forma: 3 / 2; }
+.angosta { flex: 0 0 calc((100% - 16px) * 0.34782); --forma: 4 / 5; }
+.par { flex: 0 0 calc(50% - 8px); --forma: 3 / 2; }
+.lente { position: relative; overflow: hidden; aspect-ratio: var(--forma); }
+.lente img { object-fit: cover; }
+.lente .otra { opacity: 0; transition: opacity 1s var(--curva); }
+.obra:focus-visible .otra { opacity: 1; }
+@media (hover: hover) { .obra:hover .otra { opacity: 1; } }
+.datos { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; padding-top: 12px; }
+.datos h2 { font-size: clamp(1.5rem, 2.3vw, 1.9rem); }
+.datos span { flex-basis: 100%; }
+@media (max-width: 760px) {
+  .muro { gap: 34px; padding-bottom: 72px; }
+  .obra { flex: 0 0 100%; }
+}

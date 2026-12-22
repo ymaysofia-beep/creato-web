@@ -10,7 +10,7 @@ import { Cinta } from "./Cinta";
 import { Icono } from "./Icono";
 import s from "./Encabezado.module.css";
 
-const MENU = [["Tienda", "/tienda"], ["Pedidos especiales", "/pedidos-especiales"], ["Mi cuenta", "/cuenta"]] as const;
+const MENU = [["Tienda", "/tienda"], ["Portafolio", "/portafolio"], ["Pedidos especiales", "/pedidos-especiales"], ["Mi cuenta", "/cuenta"]] as const;
 
 export function Encabezado({ catalogo }: { catalogo: readonly Producto[] }) {
   const ruta = usePathname();

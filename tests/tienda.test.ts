@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import type { Producto } from "@/data/catalogo";
+import { esMontaje, publicables } from "@/data/portafolio";
 import { claveDe, interpretar, lineas, MAXIMO, sumar } from "@/lib/bolsa";
 import { enlaceCorreo, enlaceWhatsApp, mensaje, type Pedido } from "@/lib/cotizacion";
 import { precio } from "@/lib/formato";
@@ -51,4 +52,16 @@ describe("cotización", () => {
 it("precio sin definir no se muestra como cero", () => {
   expect(precio(null)).toBe("Precio por definir");
   expect(precio(34900)).toContain("349.00");
+});
+
+describe("portafolio", () => {
+  it("quita los ejemplos del sitio público", () => {
+    const lista = [{ slug: "a", ejemplo: true as const }, { slug: "b" }];
+    expect(publicables(lista, true).map((p) => p.slug)).toEqual(["b"]);
+    expect(publicables(lista, false)).toHaveLength(2);
+  });
+  it("reconoce los montajes por el nombre del archivo", () => {
+    expect(esMontaje({ ...imagen, src: "/_next/static/media/marca-vertical-2-montaje.0a1b.jpg" })).toBe(true);
+    expect(esMontaje({ ...imagen, src: "/_next/static/media/marca-montajes-portada.0a1b.jpg" })).toBe(false);
+  });
 });
