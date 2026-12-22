@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense } from "react";
 import { Icono } from "@/components/Icono";
-import { Muro, MuroFiltrado } from "@/components/Muro";
+import { Muro } from "@/components/Muro";
 import { MARCAS, PROYECTOS, publicables } from "@/data/portafolio";
 import interior from "../interior.module.css";
 import s from "./portafolio.module.css";
@@ -30,17 +29,13 @@ export default function Portafolio() {
             </div>
           </div>
           <div className={s.foto}>
-            <Image src={estrella.portada.imagen} alt={estrella.portada.alt} fill preload sizes="(max-width: 760px) 100vw, 66vw" />
+            <Image src={estrella.portada.imagen} alt={estrella.portada.alt} fill preload fetchPriority="high" sizes="(max-width: 760px) 100vw, 66vw" />
           </div>
         </Link>
       ) : (
         <p className={s.vacio}>Estamos preparando los primeros proyectos.</p>
       )}
-      {resto.length > 0 && (
-        <Suspense fallback={<Muro proyectos={resto} filtro={null} />}>
-          <MuroFiltrado proyectos={resto} />
-        </Suspense>
-      )}
+      {resto.length > 0 && <Muro proyectos={resto} />}
       {marcas.length > 0 && (
         <section className={s.marcas} aria-labelledby="marcas">
           <h2 id="marcas" data-sube>Marcas que confían</h2>

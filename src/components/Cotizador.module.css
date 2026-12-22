@@ -10,9 +10,9 @@
 .fila + .fila, .fila + .campo { margin-top: 16px; }
 .piezas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
 .campo { display: block; flex: 1 1 220px; min-width: 0; font-weight: 700; }
-.campo input, .campo textarea { display: block; width: 100%; min-height: 52px; margin-top: 8px; padding: 0 14px; border: var(--linea); background: #fff; font-size: 1.125rem; font-weight: 400; }
+.campo input, .campo textarea { display: block; width: 100%; min-height: 52px; margin-top: 8px; padding: 0 14px; border: var(--linea); background: var(--campo); font-size: 1.125rem; font-weight: 400; }
 .campo textarea { padding: 12px 14px; resize: vertical; }
-.campo ::placeholder { color: #5b7a72; opacity: 1; }
+.campo ::placeholder { color: var(--tinta-suave); opacity: 1; }
 .tipo { flex: 1 1 240px; min-height: 150px; padding: 0; border: var(--linea); background: transparent; display: flex; align-items: stretch; text-align: left; overflow: hidden; transition: background-color 0.7s; }
 .tipo > span { flex: 1; padding: 20px; font-size: 1rem; line-height: 1.35; }
 .tipo strong { display: block; margin-bottom: 8px; font: 800 1.56rem/1.05 var(--titulos); text-transform: uppercase; }

@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icono } from "@/components/Icono";
-import { esMontaje, PARA, PROYECTOS, publicables, type Foto } from "@/data/portafolio";
+import { PARA } from "@/data/nombres";
+import { esMontaje, PROYECTOS, publicables, type Foto } from "@/data/portafolio";
 import s from "../portafolio.module.css";
 
 export const dynamicParams = false;
@@ -15,10 +16,10 @@ export async function generateMetadata({ params }: PageProps<"/portafolio/[slug]
   return p ? { title: p.nombre, description: p.texto } : {};
 }
 
-function Cuadro({ foto, clase, sizes, preload }: { foto: Foto; clase: string | undefined; sizes: string; preload?: boolean }) {
+function Cuadro({ foto, clase, sizes, urgente }: { foto: Foto; clase: string | undefined; sizes: string; urgente?: boolean }) {
   return (
     <figure className={clase}>
-      <Image src={foto.imagen} alt={foto.alt} fill sizes={sizes} preload={preload} />
+      <Image src={foto.imagen} alt={foto.alt} fill sizes={sizes} {...(urgente ? { preload: true, fetchPriority: "high" } : {})} />
       {esMontaje(foto.imagen) && <figcaption>Montaje</figcaption>}
     </figure>
   );
@@ -36,7 +37,7 @@ export default async function PaginaProyecto({ params }: PageProps<"/portafolio/
         <p><Link href="/portafolio">Portafolio</Link>, {PARA[p.para].toLowerCase()}</p>
         <p>{p.anio}</p>
       </div>
-      <Cuadro foto={p.portada} clase={s.portada} sizes="100vw" preload />
+      <Cuadro foto={p.portada} clase={s.portada} sizes="100vw" urgente />
       <div className={s.datos}>
         <div>
           <h1 data-sube>{p.nombre}</h1>

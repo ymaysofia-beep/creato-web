@@ -19,7 +19,7 @@ export function Carril({ titulo, productos }: { titulo: string; productos: reado
         </div>
       </div>
       <div ref={carril} className={s.carril} tabIndex={0} role="region" aria-label={titulo}>
-        {productos.map((p) => <FichaProducto key={p.slug} producto={p} />)}
+        {productos.map((p) => <FichaProducto key={p.slug} producto={p} foto={{ sizes: "(max-width: 436px) 70vw, 304px" }} />)}
       </div>
     </>
   );

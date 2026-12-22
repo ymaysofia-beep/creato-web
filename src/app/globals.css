@@ -47,7 +47,16 @@ p { text-wrap: pretty; }
 .boton-linea[aria-pressed="true"] { background: var(--verde); color: var(--papel); }
 
 .entra { animation: entra 1s var(--curva); }
-@keyframes entra { from { transform: translateY(14px); opacity: 0; } }
+/* Empieza en 0.2 y no en 0: el navegador cuenta la foto como visible desde que llega, no hasta que termina de entrar */
+@keyframes entra { from { transform: translateY(14px); opacity: 0.2; } }
+
+/* Entradas suaves. Corren al abrir la página; Movimiento.tsx detiene las de más abajo hasta que se ven. */
+[data-sube] { animation: sube 1.2s var(--curva) backwards; }
+[data-sube="1"] { animation-delay: 130ms; }
+[data-sube="2"] { animation-delay: 260ms; }
+[data-logo] { animation: logo 1.7s var(--curva); }
+@keyframes sube { from { translate: 0 22px; opacity: 0; } }
+@keyframes logo { from { transform: translateY(16%); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

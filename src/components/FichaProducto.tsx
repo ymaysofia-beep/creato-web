@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type ImageProps } from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import type { Producto } from "@/data/catalogo";
@@ -10,7 +10,9 @@ import { Colores } from "./Colores";
 import { Icono } from "./Icono";
 import s from "./FichaProducto.module.css";
 
-export function FichaProducto({ producto }: { producto: Producto }) {
+type Props = { producto: Producto; foto: Pick<ImageProps, "sizes" | "loading" | "fetchPriority"> };
+
+export function FichaProducto({ producto, foto }: Props) {
   const [elegido, elegir] = useState(0);
   const [tallas, verTallas] = useState(false);
   const color = producto.colores[elegido] ?? producto.colores[0];
@@ -26,7 +28,7 @@ export function FichaProducto({ producto }: { producto: Producto }) {
       <div className={s.caja} style={{ background: producto.fondo }}>
         <Link href={`/tienda/${producto.slug}`} aria-label={`Ver ${producto.nombre}`} className={s.ver}>
           <span key={color.tono} className={`entra ${s[producto.pieza]}`} style={{ position: "absolute", inset: 0 }}>
-            <Image src={color.imagen} alt="" sizes="(max-width: 760px) 50vw, 340px" className={s.imagen} />
+            <Image src={color.imagen} alt="" {...foto} className={s.imagen} />
           </span>
         </Link>
         {tallas ? (

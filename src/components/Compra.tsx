@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { PIEZAS, type Producto } from "@/data/catalogo";
+import type { Producto } from "@/data/catalogo";
+import { PIEZAS } from "@/data/nombres";
 import { avisar, cambiarBolsa, claveDe } from "@/lib/bolsa";
 import { precio } from "@/lib/formato";
 import { Colores } from "./Colores";
@@ -44,7 +45,7 @@ export function Compra({ producto }: { producto: Producto }) {
       <div className={s.producto}>
         <div className={s.vista} style={{ background: producto.fondo }}>
           <div key={color.tono} className="entra">
-            <Image src={color.imagen} alt={producto.colores.length > 1 ? `${nombre} en ${color.tono}` : nombre} sizes="(max-width: 760px) 100vw, 60vw" preload />
+            <Image src={color.imagen} alt={producto.colores.length > 1 ? `${nombre} en ${color.tono}` : nombre} sizes="(max-width: 760px) 90vw, 560px" preload fetchPriority="high" />
           </div>
         </div>
         <div className={s.compra}>

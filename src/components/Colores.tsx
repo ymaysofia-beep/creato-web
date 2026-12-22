@@ -1,4 +1,5 @@
-import { TONOS, type Producto } from "@/data/catalogo";
+import type { Producto } from "@/data/catalogo";
+import { TONOS } from "@/data/nombres";
 import s from "./Colores.module.css";
 
 type Props = { producto: Producto; elegido: number; elegir: (i: number) => void; grande?: boolean };

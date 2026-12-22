@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { exigirPermiso } from "@/server/auth/sesion";
 
-export const metadata: Metadata = { title: "Panel", robots: { index: false } };
+/* Sin título: viajaría en la respuesta 404 y revelaría que el panel existe. */
+export const metadata: Metadata = { robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 export default async function Panel() {

@@ -21,6 +21,12 @@
 
   /* Naranja con texto solo en tamaños grandes: 3.6:1 sobre blanco */
   --tinta: var(--verde);
+  --tinta-suave: #5b7a72;
+
+  /* Formularios, sombra de las prendas y velo detrás de la bolsa */
+  --campo: #fff;
+  --sombra: drop-shadow(0 16px 16px rgb(13 91 75 / 0.2));
+  --velo: rgb(13 91 75 / 0.35);
 
   /* Tipografía. Cocomat Pro es de licencia comercial: al tener la licencia
      web se cambia el archivo en src/app/layout.tsx y nada más. */

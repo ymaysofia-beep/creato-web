@@ -4,10 +4,11 @@ import Image from "next/image";
 import { useState } from "react";
 import bolsa from "@/assets/productos/bolsa.webp";
 import patron from "@/assets/productos/p-patron-verde.webp";
-import { PIEZAS } from "@/data/catalogo";
+import { PIEZAS } from "@/data/nombres";
 import { avisar } from "@/lib/bolsa";
 import { enlaceCorreo, enlaceWhatsApp, mensaje, renglones, type Pedido } from "@/lib/cotizacion";
 import { Icono } from "./Icono";
+import { OpcionDeEnlace } from "./OpcionDeEnlace";
 import s from "./Cotizador.module.css";
 
 const TIPOS = [
@@ -18,8 +19,8 @@ const OPCIONES = [...Object.values(PIEZAS).map((p) => p.plural), "Otra pieza"];
 
 type Texto = "cantidad" | "fecha" | "evento" | "ciudad" | "nombre" | "idea";
 
-export function Cotizador({ whatsapp, correo, inicial }: { whatsapp: string | null; correo: string | null; inicial: Pedido["tipo"] }) {
-  const [pedido, setPedido] = useState<Pedido>({ tipo: inicial, piezas: [], cantidad: "", fecha: "", evento: "", ciudad: "", nombre: "", idea: "" });
+export function Cotizador({ whatsapp, correo }: { whatsapp: string | null; correo: string | null }) {
+  const [pedido, setPedido] = useState<Pedido>({ tipo: "evento", piezas: [], cantidad: "", fecha: "", evento: "", ciudad: "", nombre: "", idea: "" });
   const cambiar = (c: Partial<Pedido>) => setPedido((p) => ({ ...p, ...c }));
   const campo = (k: Texto) => ({ name: k, value: pedido[k], onChange: (e: { target: { value: string } }) => cambiar({ [k]: e.target.value }) });
   const alternar = (p: string) => cambiar({ piezas: OPCIONES.filter((o) => (o === p) !== pedido.piezas.includes(o)) });
@@ -36,6 +37,7 @@ export function Cotizador({ whatsapp, correo, inicial }: { whatsapp: string | nu
 
   return (
     <div className={s.cotizador}>
+      <OpcionDeEnlace clave="para" alCambiar={(v) => v === "cliente" && cambiar({ tipo: v })} />
       <form className={s.formulario} onSubmit={(e) => e.preventDefault()}>
         <h1>Pedidos especiales</h1>
         <p className={s.guia}>Tres datos y listo. Tu mensaje se arma solo y la cotización sigue por donde prefieras.</p>

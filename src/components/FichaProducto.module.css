@@ -2,7 +2,7 @@
 .caja { position: relative; aspect-ratio: 290 / 330; overflow: hidden; }
 .ver { position: absolute; inset: 0; display: block; transition: transform 1.1s var(--curva); }
 .ficha:hover .ver { transform: translateY(-6px); }
-.imagen { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 16px 16px rgb(13 91 75 / 0.2)); }
+.imagen { width: 100%; height: 100%; object-fit: contain; filter: var(--sombra); }
 .playera { padding: 6% 5.5%; }
 .sudadera { padding: 4% 5.5%; }
 .bolsa { padding: 6% 0 0; }
