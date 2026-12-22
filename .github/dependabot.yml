@@ -5,7 +5,14 @@ updates:
     schedule: { interval: weekly }
     target-branch: dev
     groups:
+      # Van juntos: Next no funciona con otra versión de React ni de su configuración de ESLint.
+      next-y-react:
+        patterns: [next, eslint-config-next, react, react-dom, "@types/react", "@types/react-dom"]
       menores: { update-types: [minor, patch] }
+    ignore:
+      # eslint-config-next 16.5 pide TypeScript menor a 6.1. Quitar esto cuando acepte la 7.
+      - dependency-name: typescript
+        versions: [">=6.1.0"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
