@@ -1,0 +1,6 @@
+.colores { display: flex; flex: none; margin-right: -8px; }
+.colores button { width: 44px; height: 44px; border: 0; padding: 0; background: transparent; display: grid; place-items: center; }
+.colores span { width: 24px; height: 24px; border-radius: 50%; border: var(--linea); transition: box-shadow 0.5s; }
+.colores [aria-pressed="true"] span { box-shadow: 0 0 0 2px var(--papel), 0 0 0 4px var(--verde); }
+.grande span { width: 32px; height: 32px; }
+@media (max-width: 760px) { .colores { margin: 0 0 0 -10px; } }

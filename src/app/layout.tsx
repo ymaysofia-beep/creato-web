@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Cajon } from "@/components/Cajon";
 import { Encabezado } from "@/components/Encabezado";
+import { Movimiento } from "@/components/Movimiento";
 import { Pie } from "@/components/Pie";
+import { CATALOGO } from "@/data/catalogo";
 import "./globals.css";
 
 // Sustituta con licencia abierta mientras se compra la licencia web de Cocomat Pro.
@@ -23,7 +26,7 @@ const texto = localFont({
 
 export const metadata: Metadata = {
   title: { default: "CREATO Laboratorio de Ideas", template: "%s | CREATO" },
-  description: "Ropa de la marca CREATO y productos personalizados para empresas y eventos.",
+  description: "Ropa, bolsas, tazas y stickers con diseños de CREATO, y pedidos especiales para eventos y clientes.",
   icons: { icon: "/brand/sello-naranja.png" },
 };
 
@@ -34,9 +37,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="es-MX" className={`${titulos.variable} ${texto.variable}`}>
       <body>
         <a className="saltar" href="#contenido">Saltar al contenido</a>
-        <Encabezado />
+        <Encabezado catalogo={CATALOGO} />
         <main id="contenido">{children}</main>
         <Pie />
+        <Cajon catalogo={CATALOGO} />
+        <Movimiento />
       </body>
     </html>
   );

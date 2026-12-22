@@ -1,0 +1,6 @@
+.cinta { position: relative; min-height: 44px; background: var(--verde); color: var(--papel); display: flex; align-items: center; overflow: hidden; font-weight: 700; font-size: 0.9375rem; }
+.cinta > div { display: flex; flex: 1 0 auto; white-space: nowrap; padding: 10px 0; animation: cinta 70s linear infinite; }
+.cinta > div[data-quieta] { animation-play-state: paused; }
+.cinta button { position: absolute; right: 0; min-height: 44px; padding: 0 var(--margen); border: 0; background: var(--verde); font-weight: 700; }
+.cinta :focus-visible { outline-color: var(--papel); outline-offset: -5px; }
+@keyframes cinta { to { transform: translateX(-50%); } }

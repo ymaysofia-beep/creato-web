@@ -1,7 +1,0 @@
-.franja { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(0.5rem, 1.5vw, 1.5rem); padding: clamp(1.25rem, 3vw, 2.5rem) var(--margen); }
-.franja i { height: clamp(10px, 1.6vw, 24px); }
-.franja i:nth-child(1) { background: var(--lima); }
-.franja i:nth-child(2) { background: var(--verde); }
-.franja i:nth-child(3) { background: var(--rosa); }
-.franja i:nth-child(4) { background: var(--naranja); }
-.franja i:nth-child(5) { background: var(--azul); }

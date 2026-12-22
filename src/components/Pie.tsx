@@ -5,15 +5,20 @@ import s from "./Pie.module.css";
 export function Pie() {
   return (
     <footer className={s.pie}>
-      <div className={s.fila}>
-        <p className={s.lema}>Laboratorio de Ideas</p>
+      <div className={s.patron} aria-hidden="true" />
+      <div className={s.tarjeta}>
+        <div>
+          <h2>Hagamos algo que nadie más tenga</h2>
+          <Link className="boton" href="/tienda">Ver la tienda</Link>
+        </div>
         <ul className={s.enlaces}>
           <li><Link href="/tienda">Tienda</Link></li>
-          <li><Link href="/empresas">Empresas y eventos</Link></li>
+          <li><Link href="/pedidos-especiales">Pedidos especiales</Link></li>
+          <li><Link href="/cuenta">Rastrear mi pedido</Link></li>
           <li><a href="https://www.instagram.com/creato.ideas/" rel="noopener">Instagram</a></li>
         </ul>
       </div>
-      <Image src="/brand/wordmark-claro.png" alt="CREATO" width={835} height={165} sizes="100vw" className={s.logo} />
+      <Image data-logo src="/brand/wordmark-claro.png" alt="CREATO" width={835} height={165} sizes="100vw" className={s.logo} />
     </footer>
   );
 }

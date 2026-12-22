@@ -1,0 +1,2 @@
+.rejilla { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px 16px; padding: 0 var(--margen); }
+@media (max-width: 900px) { .rejilla { grid-template-columns: 1fr 1fr; } }

@@ -1,0 +1,8 @@
+.cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 24px; padding: 0 var(--margen) 24px; }
+.cabeza h2 { font-size: clamp(2.2rem, 4.6vw, 4rem); }
+.flechas { display: flex; gap: 8px; }
+.flechas button { width: 54px; padding: 0; }
+.carril { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--margen); padding: 0 var(--margen) 24px; scrollbar-width: none; }
+.carril::-webkit-scrollbar { display: none; }
+.carril:focus-visible { outline-offset: -3px; }
+.carril > * { flex: 0 0 min(340px, 78vw); scroll-snap-align: start; }

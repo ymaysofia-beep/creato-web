@@ -1,0 +1,37 @@
+.cabeza { display: flex; flex-wrap: wrap; border-bottom: var(--linea); font-size: 1rem; }
+.cabeza > * { padding: 12px 18px; border-left: var(--linea); }
+.cabeza > :first-child { flex: 1 1 200px; padding-left: var(--margen); border: 0; }
+.producto { display: grid; grid-template-columns: 1.5fr 1fr; border-bottom: var(--linea); }
+.vista { position: relative; min-height: 620px; border-right: var(--linea); transition: background-color 1.2s; }
+.vista > div { position: absolute; inset: 24px; }
+.vista img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 16px 16px rgb(13 91 75 / 0.2)); }
+.compra { min-width: 0; padding: 36px var(--margen) 34px; }
+.compra h1 { font-size: clamp(2.6rem, 4.6vw, 4rem); }
+.precio { font-size: var(--t-4); font-weight: 700; margin: 12px 0 10px; }
+.compra > p { margin-bottom: 24px; }
+.compra .precio { margin-bottom: 10px; }
+.colores { margin: 4px 0 18px -6px; }
+.tallas { display: flex; gap: 8px; margin: 8px 0; }
+.tallas button { flex: 1; padding: 11px 4px; }
+.quedan { min-height: 26px; margin-bottom: 18px; font-weight: 700; }
+.compra :global(.boton) { width: 100%; }
+.compra :global(.boton):disabled { opacity: 0.6; cursor: default; transform: none; }
+.varias { display: block; padding-top: 16px; font-weight: 700; }
+.detalles { display: grid; grid-template-columns: 1.3fr 1fr 1fr; border-bottom: var(--linea); }
+.detalles section { padding: 24px var(--margen); }
+.detalles section + section { border-left: var(--linea); }
+.detalles h2 { font-size: var(--t-4); margin-bottom: 14px; }
+.detalles dl > div { display: flex; justify-content: space-between; gap: 14px; border-top: 1.5px solid var(--verde); padding: 9px 0; }
+.detalles dd { font-weight: 700; text-align: right; }
+.medidas { display: flex; gap: 24px; align-items: center; }
+.medidas figure { position: relative; flex: 0 1 230px; }
+.medidas figure > * { width: 100%; height: auto; }
+.medidas figure > svg { position: absolute; inset: 0; }
+.medidas dl { flex: 1; }
+@media (max-width: 760px) {
+  .cabeza > :not(:first-child) { display: none; }
+  .producto, .detalles { grid-template-columns: 1fr; }
+  .vista { min-height: 420px; border-right: 0; border-bottom: var(--linea); }
+  .compra { padding: 26px var(--margen) 32px; }
+  .detalles section + section { border-left: 0; border-top: var(--linea); }
+}

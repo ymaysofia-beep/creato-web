@@ -1,8 +1,13 @@
-.pie { background: var(--naranja); color: var(--papel); padding: var(--margen); }
-.fila { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 3rem; margin-bottom: clamp(2.5rem, 7vw, 6rem); }
-.lema, .enlaces { font: 700 var(--t-2) / 1.2 var(--titulos); }
-.enlaces { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
-.enlaces a { text-decoration: none; }
-.enlaces a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
-.pie :focus-visible { outline-color: var(--papel); }
-.logo { width: 100%; }
+.pie { position: relative; overflow: hidden; background: var(--naranja); padding: 60px var(--margen) 0; }
+.patron { position: absolute; inset: -110px; background: url("/brand/sello-rosa.png") 0 0 / 90px auto; opacity: 0.22; animation: patron 40s linear infinite; }
+@keyframes patron { to { transform: translate(90px, 93px); } }
+.tarjeta {
+  position: relative; z-index: 2; max-width: 1040px; margin: 0 auto; padding: 34px; background: var(--rosa);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 60px;
+}
+.tarjeta > div { flex: 2 1 260px; }
+.tarjeta h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); max-width: 11em; margin-bottom: 1.4rem; }
+.enlaces { flex: 1 1 150px; font-size: 1.125rem; font-weight: 700; }
+.enlaces a { display: inline-block; padding: 9px 0; }
+.logo { position: relative; z-index: 1; width: 100%; height: auto; margin: clamp(48px, 7vw, 90px) 0 -10px; }
+@media (max-width: 760px) { .tarjeta { margin: 0 24px; } }

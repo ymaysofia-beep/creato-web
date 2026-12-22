@@ -8,7 +8,7 @@ export default function NoEncontrada() {
         <h1>Aquí no hay nada</h1>
         <p>La página que buscas no existe o cambió de lugar.</p>
       </header>
-      <p className={s.cierre}><Link className="enlace" href="/">Volver al inicio</Link></p>
+      <div className={s.acciones}><Link className="boton" href="/">Volver al inicio</Link></div>
     </>
   );
 }

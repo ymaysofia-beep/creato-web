@@ -45,3 +45,66 @@ select pg_temp.exige((select count(*) = 0 from public.costos_proveedor), 'produc
 set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000a';
 select pg_temp.exige((select count(*) = 1 from public.costos_proveedor), 'admin ve costos');
 select pg_temp.exige((select count(*) = 3 from public.roles_usuario), 'admin ve todos los roles');
+reset role;
+
+-- Inventario, cotizaciones y pedidos
+insert into auth.users values ('00000000-0000-0000-0000-00000000000e');
+insert into public.existencias (variante_id, cantidad) values
+  ('20000000-0000-0000-0000-000000000001', 40), ('20000000-0000-0000-0000-000000000002', 3);
+insert into public.pedidos (id, cliente_id) values
+  ('30000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-00000000000d'),
+  ('30000000-0000-0000-0000-000000000002', '00000000-0000-0000-0000-00000000000e');
+insert into public.pedido_lineas (pedido_id, descripcion, cantidad) select id, 'Ficticia', 1 from public.pedidos;
+insert into public.pedido_importes (pedido_id, subtotal_centavos) select id, 100 from public.pedidos;
+create function pg_temp.falla(orden text) returns boolean language plpgsql
+  as $$ begin execute orden; return false; exception when others then return true; end $$;
+
+set role anon;
+select pg_temp.exige(pg_temp.negado('select * from public.existencias'), 'visitante no lee existencias');
+select pg_temp.exige((select quedan is null from public.disponibilidad('10000000-0000-0000-0000-000000000001')), 'visitante no ve la cantidad exacta si hay suficientes');
+select pg_temp.exige((select count(*) = 0 from public.disponibilidad('10000000-0000-0000-0000-000000000002')), 'visitante no consulta borradores');
+select pg_temp.exige(pg_temp.negado('select * from public.pedidos'), 'visitante no lee pedidos');
+select pg_temp.exige(pg_temp.negado('select * from public.cotizaciones'), 'visitante no lee cotizaciones');
+select pg_temp.exige(pg_temp.negado($$select public.ajustar_existencias('20000000-0000-0000-0000-000000000001', 1)$$), 'visitante no ajusta inventario');
+reset role;
+
+set role authenticated;
+set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000d';
+insert into public.cotizaciones (tipo, idea) values ('evento', 'Ficticia');
+select pg_temp.exige((select count(*) = 1 from public.pedidos), 'cliente ve solo su pedido');
+select pg_temp.exige((select count(*) = 1 from public.pedido_lineas), 'cliente ve solo sus líneas');
+select pg_temp.exige((select count(*) = 1 from public.pedido_importes), 'cliente ve solo su importe');
+select pg_temp.exige((select count(*) = 1 from public.pedido_historial), 'cliente ve solo su historial');
+select pg_temp.exige((select count(*) = 0 from public.existencias), 'cliente no ve existencias');
+select pg_temp.exige(pg_temp.negado($$insert into public.pedidos (cliente_id) values ('00000000-0000-0000-0000-00000000000d')$$), 'cliente no crea pedidos directo');
+select pg_temp.exige(pg_temp.negado($$update public.pedido_importes set subtotal_centavos = 1$$), 'cliente no cambia importes');
+select pg_temp.exige(pg_temp.negado($$insert into public.cotizaciones (tipo, estado) values ('evento', 'aceptada')$$), 'cliente no elige el estado de su cotización');
+select pg_temp.exige(pg_temp.negado($$insert into public.cotizaciones (tipo, cliente_id) values ('evento', '00000000-0000-0000-0000-00000000000e')$$), 'cliente no cotiza a nombre de otra persona');
+select pg_temp.exige(pg_temp.negado($$select public.aprobar_diseno('30000000-0000-0000-0000-000000000002')$$), 'cliente no aprueba pedidos ajenos');
+select pg_temp.exige(pg_temp.negado($$select public.avanzar_pedido('30000000-0000-0000-0000-000000000001', 'enviado')$$), 'cliente no avanza pedidos');
+select public.aprobar_diseno('30000000-0000-0000-0000-000000000001');
+select pg_temp.exige((select estado = 'diseno_aprobado' from public.pedidos), 'cliente aprueba su diseño');
+select pg_temp.exige(pg_temp.negado($$select public.aprobar_diseno('30000000-0000-0000-0000-000000000001')$$), 'el visto bueno se da una sola vez');
+
+set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000e';
+select pg_temp.exige((select count(*) = 0 from public.cotizaciones), 'cliente no ve cotizaciones ajenas');
+
+set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000c';
+select pg_temp.exige((select count(*) = 2 from public.pedidos), 'producción ve los pedidos');
+select pg_temp.exige((select count(*) = 0 from public.pedido_importes), 'producción no ve importes');
+select pg_temp.exige((select count(*) = 0 from public.cotizaciones), 'producción no ve cotizaciones');
+select pg_temp.exige(pg_temp.falla($$select public.avanzar_pedido('30000000-0000-0000-0000-000000000001', 'enviado')$$), 'no se saltan etapas');
+select pg_temp.exige(pg_temp.falla($$select public.avanzar_pedido('30000000-0000-0000-0000-000000000002', 'en_estampado')$$), 'nada se estampa sin visto bueno');
+select pg_temp.exige(pg_temp.negado($$select public.avanzar_pedido('30000000-0000-0000-0000-000000000001', 'cancelado')$$), 'producción no cancela');
+select public.avanzar_pedido('30000000-0000-0000-0000-000000000001', 'en_estampado');
+select pg_temp.exige((select count(*) = 3 from public.pedido_historial where pedido_id = '30000000-0000-0000-0000-000000000001'), 'cada cambio queda en el historial');
+select pg_temp.exige(public.ajustar_existencias('20000000-0000-0000-0000-000000000001', -10) = 30, 'producción ajusta inventario');
+select pg_temp.exige(pg_temp.falla($$select public.ajustar_existencias('20000000-0000-0000-0000-000000000001', -31)$$), 'el inventario no baja de cero');
+
+set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000b';
+select pg_temp.exige((select count(*) = 2 from public.pedido_importes), 'ventas ve importes');
+select pg_temp.exige(pg_temp.negado($$select public.ajustar_existencias('20000000-0000-0000-0000-000000000001', 1)$$), 'ventas no ajusta inventario');
+update public.cotizaciones set estado = 'preparando';
+select pg_temp.exige((select estado = 'preparando' from public.cotizaciones), 'ventas atiende cotizaciones');
+select public.avanzar_pedido('30000000-0000-0000-0000-000000000002', 'cancelado');
+reset role;

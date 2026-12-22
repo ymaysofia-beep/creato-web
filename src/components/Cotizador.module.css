@@ -1,0 +1,32 @@
+.cotizador { display: grid; grid-template-columns: 1.35fr 1fr; border-bottom: var(--linea); }
+.formulario { min-width: 0; padding: 50px var(--margen) 40px; }
+.formulario h1 { font-size: clamp(2.7rem, 6.2vw, 5.4rem); }
+.guia { font-size: var(--t-guia); max-width: 32em; margin: 14px 0 34px; }
+.paso { min-width: 0; border: 0; border-top: var(--linea); padding: 28px 0 34px; }
+.paso legend { float: left; width: 100%; padding: 0; margin-bottom: 18px; }
+.paso legend + * { clear: both; }
+.paso h2 { font-size: var(--t-3); }
+.fila { display: flex; flex-wrap: wrap; gap: 16px; }
+.fila + .fila, .fila + .campo { margin-top: 16px; }
+.piezas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.campo { display: block; flex: 1 1 220px; min-width: 0; font-weight: 700; }
+.campo input, .campo textarea { display: block; width: 100%; min-height: 52px; margin-top: 8px; padding: 0 14px; border: var(--linea); background: #fff; font-size: 1.125rem; font-weight: 400; }
+.campo textarea { padding: 12px 14px; resize: vertical; }
+.campo ::placeholder { color: #5b7a72; opacity: 1; }
+.tipo { flex: 1 1 240px; min-height: 150px; padding: 0; border: var(--linea); background: transparent; display: flex; align-items: stretch; text-align: left; overflow: hidden; transition: background-color 0.7s; }
+.tipo > span { flex: 1; padding: 20px; font-size: 1rem; line-height: 1.35; }
+.tipo strong { display: block; margin-bottom: 8px; font: 800 1.56rem/1.05 var(--titulos); text-transform: uppercase; }
+.tipo img { flex: 0 0 116px; width: 116px; height: 140px; padding: 0 10px 0 0; align-self: flex-end; object-fit: contain; object-position: 50% 100%; }
+.mensaje { min-width: 0; padding: 50px var(--margen); background: var(--lima); border-left: var(--linea); }
+.mensaje > div { position: sticky; top: 90px; }
+.mensaje h2 { font-size: 1.625rem; margin-bottom: 16px; }
+.papel { min-height: 250px; padding: 22px 24px; background: var(--papel); font-size: 1.125rem; }
+.papel p { margin-bottom: 8px; overflow-wrap: anywhere; }
+.envios { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+.envios > * { min-height: 58px; }
+.envios .contorno { background: transparent; color: var(--verde); border: var(--linea); }
+@media (max-width: 760px) {
+  .cotizador { grid-template-columns: 1fr; }
+  .formulario { padding: 32px var(--margen) 24px; }
+  .mensaje { padding: 32px var(--margen); border-left: 0; border-top: var(--linea); }
+}
